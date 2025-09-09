@@ -1,0 +1,278 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String           @id @default(cuid())
+  email           String           @unique
+  password        String
+  firstName       String?
+  lastName        String?
+  role            String           @default("USER")
+  isActive        Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  contactMessages ContactMessage[]
+  events          Event[]
+  magazineIssues  MagazineIssue[]
+  newsArticles    NewsArticle[]
+  researchPapers  ResearchPaper[]
+  webinarRecords  WebinarRecord[]
+
+  @@map("users")
+}
+
+model HomePageContent {
+  id                String   @id @default(cuid())
+  bannerHeadline    String
+  bannerIntro       String
+  introVideoUrl     String?
+  introVideoCaption String?
+  EBIMSVideoUrl     String?
+  EBIMSVideoCaption String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("home_page_content")
+}
+
+model AboutUsContent {
+  id                String   @id @default(cuid())
+  storyHeadline     String
+  storyContent      String
+  visionContent     String
+  missionContent    String
+  EBIMSDescription  String
+  EBIMSLearnMoreUrl String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("about_us_content")
+}
+
+model GoverningBodyMember {
+  id           String   @id @default(cuid())
+  name         String
+  role         String
+  bio          String
+  photoUrl     String?
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("governing_body_members")
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  authorId    String
+  date        DateTime
+  imageUrl    String?
+  isUpcoming  Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  author      User     @relation(fields: [authorId], references: [id])
+
+  @@map("events")
+}
+
+model NewsArticle {
+  id          String   @id @default(cuid())
+  title       String
+  excerpt     String
+  content     String
+  imageUrl    String?
+  source      String?
+  citation    String?
+  publishDate DateTime @default(now())
+  isPublished Boolean  @default(false)
+  authorId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  author      User     @relation(fields: [authorId], references: [id])
+
+  @@map("news_articles")
+}
+
+model MagazineIssue {
+  id            String   @id @default(cuid())
+  title         String
+  publishDate   DateTime
+  pdfUrl        String
+  coverImageUrl String?
+  authorId      String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  author        User     @relation(fields: [authorId], references: [id])
+
+  @@map("magazine_issues")
+}
+
+model ResearchPaper {
+  id          String   @id @default(cuid())
+  title       String
+  authors     String
+  publishDate DateTime
+  pdfUrl      String?
+  externalUrl String?
+  source      String?
+  citation    String?
+  authorId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  author      User     @relation(fields: [authorId], references: [id])
+
+  @@map("research_papers")
+}
+
+model WebinarRecord {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  webinarUrl  String
+  date        DateTime
+  authorId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  author      User     @relation(fields: [authorId], references: [id])
+
+  @@map("webinar_records")
+}
+
+model MembershipType {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  description  String?
+  benefits     String
+  instructions String
+  formUrl      String
+  isActive     Boolean  @default(true)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  price        String?
+
+  @@map("membership_types")
+}
+
+model PartnershipTier {
+  id           String    @id @default(cuid())
+  name         String    @unique
+  description  String?
+  displayStyle String
+  displayOrder Int       @default(0)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  partners     Partner[]
+
+  @@map("partnership_tiers")
+}
+
+model Partner {
+  id          String          @id @default(cuid())
+  name        String
+  description String?
+  logoUrl     String?
+  websiteUrl  String?
+  tierId      String
+  isActive    Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  tier        PartnershipTier @relation(fields: [tierId], references: [id])
+
+  @@map("partners")
+}
+
+model AffiliatingTier {
+  id            String                    @id @default(cuid())
+  name          String                    @unique
+  description   String?
+  displayStyle  String
+  displayOrder  Int                       @default(0)
+  isActive      Boolean                   @default(true)
+  createdAt     DateTime                  @default(now())
+  updatedAt     DateTime                  @updatedAt
+  organizations AffiliatingOrganization[]
+
+  @@map("affiliating_tiers")
+}
+
+model AffiliatingOrganization {
+  id          String          @id @default(cuid())
+  name        String
+  description String?
+  logoUrl     String?
+  websiteUrl  String?
+  tierId      String
+  isActive    Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  tier        AffiliatingTier @relation(fields: [tierId], references: [id])
+
+  @@map("affiliating_organizations")
+}
+
+model ContactInfo {
+  id           String   @id @default(cuid())
+  email        String
+  phone        String?
+  address      String?
+  mapEmbedCode String?
+  socialLinks  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("contact_info")
+}
+
+model FooterContent {
+  id                 String   @id @default(cuid())
+  companyName        String   @default("Ethiopian EBIMS Society")
+  companyDescription String   @default("Advancing the Ethiopian construction industry through Building Information Modeling. We bring innovation, collaboration, and excellence to every project.")
+  quickLinks         String   @default("[]")
+  socialLinks        String   @default("{}")
+  copyrightText      String   @default("© 2024 Ethiopian EBIMS Society. All rights reserved.")
+  privacyPolicyUrl   String   @default("/privacy")
+  termsOfServiceUrl  String   @default("/terms")
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("footer_content")
+}
+
+model ContactMessage {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  organization String?
+  message      String
+  isRead       Boolean  @default(false)
+  authorId     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  author       User?    @relation(fields: [authorId], references: [id])
+
+  @@map("contact_messages")
+}
+
+model QuickLink {
+  id           String   @id @default(cuid())
+  title        String
+  url          String
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("quick_links")
+}
