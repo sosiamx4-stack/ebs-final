@@ -25,7 +25,7 @@ import Modal from "@/components/ui/Modal";
 import FileUpload from "@/components/ui/FileUpload";
 import ImageUploadField from "@/components/ui/ImageUploadField";
 import toast from "react-hot-toast";
-import { getImageUrl } from '@/lib/imageUtils';
+import { getImageUrl } from "@/lib/imageUtils";
 import { formatDate } from "@/lib/utils";
 
 const newsSchema = z.object({
@@ -87,11 +87,11 @@ export default function MediaAdminPage() {
 
   // Image upload handlers
   const handleImageUpload = (imageUrl) => {
-    form.setValue('imageUrl', imageUrl);
+    form.setValue("imageUrl", imageUrl);
   };
 
   const handlePdfUpload = (pdfUrl) => {
-    form.setValue('pdfUrl', pdfUrl);
+    form.setValue("pdfUrl", pdfUrl);
   };
 
   const tabs = [
@@ -406,7 +406,10 @@ export default function MediaAdminPage() {
     }
 
     if (editingItem) {
-      updateMutations[activeTab].mutate({ id: editingItem.id, data: formattedData });
+      updateMutations[activeTab].mutate({
+        id: editingItem.id,
+        data: formattedData,
+      });
     } else {
       createMutations[activeTab].mutate(formattedData);
     }
@@ -494,39 +497,43 @@ export default function MediaAdminPage() {
                 <Card.Content className="p-4">
                   <div className="space-y-3">
                     {/* Display images for news and events */}
-                    {(activeTab === 'news' || activeTab === 'events') && item.imageUrl && (
-                      <div className="w-full h-32 bg-gray-200 rounded overflow-hidden">
-                        <img
-                          src={getImageUrl(item.imageUrl)}
-                          alt={item.title}
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            e.target.style.display = 'none';
-                          }}
-                        />
-                      </div>
-                    )}
+                    {(activeTab === "news" || activeTab === "events") &&
+                      item.imageUrl && (
+                        <div className="w-full h-32 bg-gray-200 rounded overflow-hidden">
+                          <img
+                            src={getImageUrl(item.imageUrl)}
+                            alt={item.title}
+                            className="w-full h-full object-cover"
+                            onError={(e) => {
+                              e.target.style.display = "none";
+                            }}
+                          />
+                        </div>
+                      )}
 
                     {/* Display PDF preview for magazines and research */}
-                    {(activeTab === 'magazines' || activeTab === 'research') && item.pdfUrl && (
-                      <div className="w-full h-32 bg-gray-100 rounded overflow-hidden border-2 border-dashed border-gray-300 flex items-center justify-center">
-                        <div className="text-center">
-                          <FileText className="h-8 w-8 text-gray-400 mx-auto mb-2" />
-                          <p className="text-xs text-gray-500">PDF Document</p>
-                          <a
-                            href={getImageUrl(item.pdfUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-blue-600 hover:text-blue-700 text-xs underline"
-                          >
-                            View PDF
-                          </a>
+                    {(activeTab === "magazines" || activeTab === "research") &&
+                      item.pdfUrl && (
+                        <div className="w-full h-32 bg-gray-100 rounded overflow-hidden border-2 border-dashed border-gray-300 flex items-center justify-center">
+                          <div className="text-center">
+                            <FileText className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                            <p className="text-xs text-gray-500">
+                              PDF Document
+                            </p>
+                            <a
+                              href={getImageUrl(item.pdfUrl)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-blue-600 hover:text-blue-700 text-xs underline"
+                            >
+                              View PDF
+                            </a>
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      )}
 
                     {/* Display link for webinars */}
-                    {activeTab === 'webinars' && item.linkUrl && (
+                    {activeTab === "webinars" && item.linkUrl && (
                       <div className="w-full p-3 bg-blue-50 rounded border border-blue-200">
                         <div className="flex items-center space-x-2">
                           <ExternalLink className="h-4 w-4 text-blue-600" />
@@ -657,7 +664,7 @@ export default function MediaAdminPage() {
               <ImageUploadField
                 label="Article Image (Optional)"
                 description="Upload an image for the news article (JPG, PNG, or WebP)"
-                value={form.watch('imageUrl')}
+                value={form.watch("imageUrl")}
                 onChange={handleImageUpload}
               />
 
@@ -695,18 +702,11 @@ export default function MediaAdminPage() {
                 {...form.register("date")}
                 error={form.formState.errors.date?.message}
               />
-              {activeTab === "events" && (
-                <Input
-                  label="Location (Optional)"
-                  placeholder="Event location..."
-                  {...form.register("location")}
-                  error={form.formState.errors.location?.message}
-                />
-              )}
+
               <ImageUploadField
                 label="Event Image (Optional)"
                 description="Upload an image for the event (JPG, PNG, or WebP)"
-                value={form.watch('imageUrl')}
+                value={form.watch("imageUrl")}
                 onChange={handleImageUpload}
               />
 
@@ -736,7 +736,7 @@ export default function MediaAdminPage() {
                 type="document"
                 onUpload={(uploadedFile) => {
                   if (uploadedFile && uploadedFile.url) {
-                    form.setValue('pdfUrl', uploadedFile.url);
+                    form.setValue("pdfUrl", uploadedFile.url);
                   }
                 }}
                 description="Upload the magazine PDF file"
@@ -787,7 +787,7 @@ export default function MediaAdminPage() {
                 type="document"
                 onUpload={(uploadedFile) => {
                   if (uploadedFile && uploadedFile.url) {
-                    form.setValue('pdfUrl', uploadedFile.url);
+                    form.setValue("pdfUrl", uploadedFile.url);
                   }
                 }}
                 description="Upload the research paper PDF file"
