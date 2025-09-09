@@ -522,7 +522,7 @@ export default function MediaPage() {
           <h1 className="text-4xl md:text-6xl font-bold mb-6">Media Center</h1>
           <p className="text-xl md:text-2xl max-w-3xl mx-auto text-blue-100">
             Stay updated with the latest news, events, research, and resources
-            from the Ethiopian EBIMS Society
+            from the Ethiopian BIM Society
           </p>
         </motion.div>
       </section>

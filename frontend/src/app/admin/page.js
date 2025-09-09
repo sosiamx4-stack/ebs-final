@@ -66,7 +66,7 @@ export default function AdminDashboard() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
           <p className="text-gray-600">
-            Welcome to the Ethiopian EBIMS Society admin panel
+            Welcome to the Ethiopian BIM Society admin panel
           </p>
         </div>
 

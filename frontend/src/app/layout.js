@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Ethiopian EBIMS Society",
+  title: "Ethiopian BIM Society",
   description: "Building Information Modeling for Ethiopia",
 };
 

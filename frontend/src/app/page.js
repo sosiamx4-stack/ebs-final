@@ -37,7 +37,7 @@ export default function HomePage() {
 
   // Use real data from backend or fallback to default content
   const defaultContent = {
-    bannerHeadline: "Welcome to Ethiopian EBIMS Society",
+    bannerHeadline: "Welcome to Ethiopian BIM Society",
     bannerSubtitle:
       "We bring building information modeling to Ethiopia, advancing the construction industry through innovation and collaboration.",
     introVideoUrl: "",

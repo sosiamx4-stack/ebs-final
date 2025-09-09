@@ -228,7 +228,7 @@ export default function MembershipPage() {
             Join Our Community
           </h1>
           <p className="text-xl md:text-2xl max-w-3xl mx-auto text-blue-100">
-            Become part of Ethiopia's leading EBIMS community and advance your
+            Become part of Ethiopia's leading BIM community and advance your
             career in construction technology
           </p>
         </motion.div>
@@ -245,7 +245,7 @@ export default function MembershipPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Why Join EBS?
+              Why Join EBIMS?
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Unlock exclusive benefits and accelerate your EBIMS journey with
