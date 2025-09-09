@@ -670,20 +670,6 @@ export default function MediaAdminPage() {
 
               {/* Hidden input for imageUrl */}
               <input type="hidden" {...form.register("imageUrl")} />
-              <div className="flex items-center space-x-2">
-                <input
-                  type="checkbox"
-                  id="isPublished"
-                  {...form.register("isPublished")}
-                  className="rounded border-gray-300"
-                />
-                <label
-                  htmlFor="isPublished"
-                  className="text-sm font-medium text-gray-700"
-                >
-                  Published
-                </label>
-              </div>
             </>
           )}
 
