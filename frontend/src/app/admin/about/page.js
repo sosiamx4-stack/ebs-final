@@ -283,7 +283,7 @@ export default function AboutAdminPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">
-          About Us Management
+          About us Management
         </h1>
         <p className="text-gray-600">
           Manage your about page content and team members
@@ -313,7 +313,7 @@ export default function AboutAdminPage() {
       {activeTab === "content" && (
         <Card>
           <Card.Header>
-            <h3 className="text-lg font-semibold">About Us Content</h3>
+            <h3 className="text-lg font-semibold">About us Content</h3>
           </Card.Header>
           <Card.Content>
             {contentLoading ? (
